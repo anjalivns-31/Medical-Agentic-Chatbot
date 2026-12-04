@@ -1,50 +1,24 @@
-
-import os
-import certifi
-
-from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-load_dotenv()
-
-# SSL certificate configuration
-ssl_cert = os.environ.get("SSL_CERT_FILE")
-
-
-
-if not ssl_cert or not os.path.exists(ssl_cert):
-    os.environ["SSL_CERT_FILE"] = certifi.where()
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     groq_api_key: str = ""
-    pinecone_api_key: str = ""
-    tavily_api_key: str = ""
-
-    pinecone_index: str = "medical-agent-demo"
-
-    groq_model: str = "openai/gpt-oss-20b"
-    groq_chat_model: str = "openai/gpt-oss-20b"
-    groq_vision_model: str = "qwen/qwen3.8-27b"
-
+    groq_chat_model: str = "llama-3.3-70b-versatile"
+    groq_vision_model: str = "meta-llama/llama-4-scout-17b-16e-instruct"
     groq_stt_model: str = "whisper-large-v3-turbo"
     groq_tts_model: str = "canopylabs/orpheus-v1-english"
+    groq_tts_voice: str = "troy"
 
+    pinecone_api_key: str = ""
+    pinecone_index: str = "medical-kb"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
+    tavily_api_key: str = ""
+
     api_token: str = ""
-
-    allowed_origins: str = (
-        "http://localhost:8000,"
-        "http://127.0.0.1:8000"
-    )
-
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        extra="ignore",
-        case_sensitive=False
-    )
+    allowed_origins: str = "http://localhost:8501,http://127.0.0.1:8501"
 
 
 settings = Settings()
